@@ -129,21 +129,25 @@
     .btn-reset { background: #F4EAE0; color: var(--ink-soft); box-shadow: 0 3px 0 #DFCDBE; }
     .btn-reset.confirming { background: var(--danger); color: #fff; box-shadow: 0 3px 0 #C94A4A; }
 
-    /* Main Worksheet Container */
+    /* Main Worksheet Container (2 A4-proportioned sheets) */
     .sheet {
       width: 100%;
       max-width: 900px;
-      margin: 0 auto;
+      margin: 0 auto 24px;
       background: var(--paper);
       border: 3px solid var(--border-warm);
       border-radius: 28px;
-      padding: 30px 28px 26px;
+      padding: 28px 28px 24px;
       box-shadow: 0 12px 32px rgba(140, 102, 66, 0.1);
       position: relative;
       overflow: hidden;
       display: flex;
       flex-direction: column;
-      gap: 22px;
+      gap: 20px;
+    }
+
+    .sheet:last-of-type {
+      margin-bottom: 0;
     }
 
     .sheet::before {
@@ -849,6 +853,24 @@
       transition: all 0.15s;
     }
 
+    .stamp-line {
+      display: none;
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--ink-soft);
+    }
+
+    .page-meta-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 8px;
+      border-top: 2px dashed var(--border-warm);
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--ink-soft);
+      margin-top: auto;
+    }
     .stamp-btn.stamped {
       background: #FFE5DF;
       border-color: var(--peach);
@@ -978,33 +1000,253 @@
       .toolbar { border-radius: 18px; padding: 10px 12px; }
     }
 
-    /* Print Styles */
+    /* Print Styles: Exact 2-Page A4 Layout (Page 1 = Lv 1 & 2, Page 2 = Lv 3 & 4) */
+    @page {
+      size: A4 portrait;
+      margin: 7mm 8mm;
+    }
+
     @media print {
       body {
         background: #fff !important;
         padding: 0 !important;
+        margin: 0 !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
       }
-      .toolbar, .img-bar-actions, .save-toast, .lightbox, .mini-game-box {
+
+      .toolbar, .img-bar-actions, .img-tool-btn, .print-hide, .save-toast, .lightbox, .mini-game-box {
         display: none !important;
       }
+
+      input::placeholder {
+        color: transparent !important;
+      }
+
       .sheet {
-        max-width: 100% !important;
-        border: none !important;
+        max-width: none !important;
+        width: 100% !important;
+        height: 279mm !important;
+        margin: 0 !important;
+        border: 2px solid var(--border-warm) !important;
+        border-radius: 16px !important;
         box-shadow: none !important;
+        padding: 14px 16px 12px !important;
+        gap: 10px !important;
+        page-break-after: always;
+        break-after: page;
+        justify-content: space-between;
+      }
+
+      .sheet:last-of-type {
+        page-break-after: auto;
+        break-after: auto;
+      }
+
+      .header-card {
+        padding: 10px 14px !important;
+        border-radius: 14px !important;
+      }
+
+      .badge-pill {
+        font-size: 11px !important;
+        padding: 2px 9px !important;
+        margin-bottom: 3px !important;
+      }
+
+      h1 {
+        font-size: 20px !important;
+        margin-bottom: 6px !important;
+      }
+
+      .mascot-box {
+        width: 60px !important;
+        height: 60px !important;
+        display: flex !important;
+      }
+      .mascot-box svg {
+        width: 42px !important;
+        height: 42px !important;
+      }
+
+      .info-field, .info-input {
+        font-size: 12.5px !important;
+      }
+
+      .section {
+        padding: 10px 13px !important;
+        border-radius: 15px !important;
+      }
+
+      .sec-head {
+        margin-bottom: 8px !important;
+      }
+
+      .step-num {
+        width: 26px !important;
+        height: 26px !important;
+        font-size: 14px !important;
+        border-radius: 8px !important;
+      }
+
+      .sec-title {
+        font-size: 15px !important;
+      }
+
+      .sec-subtitle {
+        font-size: 11.5px !important;
+        padding: 2px 9px !important;
+      }
+
+      .lvl1-grid {
+        grid-template-columns: 0.85fr 1.45fr !important;
+        gap: 10px !important;
+      }
+
+      .sms-card {
+        padding: 10px !important;
+        gap: 7px !important;
+      }
+      .sms-icon { font-size: 28px !important; }
+      .sms-title { font-size: 15px !important; padding: 4px 12px !important; }
+      .check-pill { padding: 6px 8px !important; font-size: 13px !important; min-width: 95px !important; }
+
+      .qa-box {
+        padding: 9px 12px !important;
+        gap: 7px !important;
+      }
+
+      .q-label { font-size: 12.5px !important; }
+      .ans-prefix { font-size: 11.5px !important; }
+
+      .tip-bar {
+        margin-top: 8px !important;
         padding: 6px 10px !important;
-        gap: 12px !important;
+        font-size: 12px !important;
       }
-      .section, .detective-row, .polaroid {
-        break-inside: avoid;
+
+      .photo-grid {
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: 10px !important;
       }
+
+      .polaroid {
+        padding: 9px !important;
+        gap: 6px !important;
+      }
+
+      .polaroid-tag {
+        font-size: 12.5px !important;
+      }
+
+      .polaroid .img-frame {
+        height: 158px !important;
+      }
+
+      .polaroid .img-frame img {
+        max-height: 154px !important;
+        width: auto !important;
+        max-width: 100% !important;
+        object-fit: contain !important;
+      }
+
+      .case-img-frame {
+        background: transparent !important;
+        border: none !important;
+      }
+
+      .case-img-frame img {
+        max-height: 125px !important;
+        width: auto !important;
+        max-width: 100% !important;
+        border-radius: 10px !important;
+        border: 1.5px solid #DFD4FF !important;
+        object-fit: contain !important;
+      }
+
+      .lvl3-grid {
+        grid-template-columns: 1.05fr 1fr !important;
+        gap: 10px !important;
+      }
+
+      .trainer-left, .trainer-right {
+        padding: 9px 11px !important;
+      }
+
+      .trainer-img-frame img {
+        max-height: 155px !important;
+      }
+
+      .detective-intro {
+        padding: 6px 10px !important;
+        font-size: 12.5px !important;
+        margin-bottom: 8px !important;
+      }
+
+      .detective-list {
+        gap: 8px !important;
+      }
+
+      .detective-row {
+        grid-template-columns: 0.92fr 1.25fr !important;
+        gap: 10px !important;
+        padding: 8px 10px !important;
+        border-radius: 13px !important;
+      }
+
+      .case-badge {
+        font-size: 11.5px !important;
+      }
+
+      .case-ans-col {
+        gap: 5px !important;
+      }
+
+      .verdict-btn {
+        padding: 3px 6px !important;
+        font-size: 11px !important;
+        min-width: 78px !important;
+      }
+
       .ans-textarea {
         display: none !important;
       }
+
       .print-mirror {
         display: block !important;
+        font-size: 12px !important;
+        line-height: 1.4 !important;
+        padding: 5px 8px !important;
+        min-height: 44px !important;
       }
+
+      #page-2 .trainer-right .print-mirror {
+        min-height: 105px !important;
+      }
+
+      #page-2 .case-ans-col .print-mirror {
+        min-height: 62px !important;
+      }
+
+      .sheet-footer {
+        padding-top: 8px !important;
+        margin-top: auto !important;
+      }
+
+      .citizen-pledge {
+        font-size: 13.5px !important;
+      }
+
+      .stamp-zone {
+        padding: 5px 10px !important;
+      }
+
       .stamp-btn:not(.stamped) {
         display: none !important;
+      }
+
+      .stamp-zone.no-stamps .stamp-line {
+        display: inline !important;
       }
     }
   </style>
@@ -1027,8 +1269,8 @@
     </div>
   </nav>
 
-  <!-- Main Worksheet -->
-  <main class="sheet" id="worksheet">
+  <!-- Page 1: Header + 第 1 關 + 第 2 關 -->
+  <section class="sheet" id="page-1">
     <!-- Header -->
     <header class="header-card">
       <div class="header-left">
@@ -1112,7 +1354,7 @@
           <span class="step-num num-sky">2</span>
           <h2 class="sec-title" id="sec2-title">第 2 關：我是 AI 小畫家 &amp; 找碴王</h2>
         </div>
-        <span class="sec-subtitle">把 Gemini 生成的圖片放進框框裡（點圖片可放大 🔍）</span>
+        <span class="sec-subtitle">把 Gemini 生成的圖片放進框框裡<span class="print-hide">（點圖片可放大 🔍）</span></span>
       </div>
 
       <div class="photo-grid">
@@ -1166,6 +1408,15 @@
       </div>
     </section>
 
+    <footer class="page-meta-footer">
+      <span>第 1 頁 / 共 2 頁</span>
+      <span>✨ AI 時代下的資訊安全課 學習單</span>
+    </footer>
+  </section>
+
+  <!-- Page 2: 第 3 關 + 第 4 關 + Footer -->
+  <section class="sheet" id="page-2">
+
     <!-- 第 3 關 -->
     <section class="section sec-mint" aria-labelledby="sec3-title">
       <div class="sec-head">
@@ -1215,7 +1466,7 @@
 
       <div class="detective-intro">
         <span>🌟 試試看，下面的圖片是不是 AI 生成的呢？為什麼呢？</span>
-        <span style="font-size: 12.5px; color: #6E56B0;">（點擊圖片都可以放大細看喔！）</span>
+        <span class="print-hide" style="font-size: 12.5px; color: #6E56B0;">（點擊圖片都可以放大細看喔！）</span>
       </div>
 
       <div class="detective-list">
@@ -1302,14 +1553,15 @@
     <!-- Footer -->
     <footer class="sheet-footer">
       <div class="citizen-pledge">🌱 我是負責任的數位小公民！</div>
-      <div class="stamp-zone">
+      <div class="stamp-zone no-stamps" id="stampZone">
         <span class="stamp-label">獎勵蓋章：</span>
+        <span class="stamp-line">_________________________</span>
         <button type="button" class="stamp-btn" data-stamp="s1" onclick="toggleStamp(this)">🌟 數位小公民</button>
         <button type="button" class="stamp-btn" data-stamp="s2" onclick="toggleStamp(this)">🔍 火眼金睛偵探</button>
         <button type="button" class="stamp-btn" data-stamp="s3" onclick="toggleStamp(this)">🛡️ 資安小達人</button>
       </div>
     </footer>
-  </main>
+  </section>
 
   <!-- Toast -->
   <div class="save-toast" id="saveToast" role="status" aria-live="polite"></div>
@@ -1463,12 +1715,20 @@
       saveState();
     }
 
+    function updateStampZoneClass() {
+      const zone = document.getElementById("stampZone");
+      if (zone) {
+        zone.classList.toggle("no-stamps", (state.stamps || []).length === 0);
+      }
+    }
+
     function toggleStamp(btn) {
       const id = btn.getAttribute("data-stamp");
       btn.classList.toggle("stamped");
       const idx = state.stamps.indexOf(id);
       if (btn.classList.contains("stamped") && idx === -1) state.stamps.push(id);
       if (!btn.classList.contains("stamped") && idx !== -1) state.stamps.splice(idx, 1);
+      updateStampZoneClass();
       saveState();
     }
 
@@ -1702,6 +1962,7 @@
         const id = btn.getAttribute("data-stamp");
         btn.classList.toggle("stamped", (state.stamps || []).includes(id));
       });
+      updateStampZoneClass();
 
       renderImages();
       updateProgress();
